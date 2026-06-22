@@ -1,0 +1,3 @@
+# compiled binary — never commit; build with: go build -o /tmp/lpcanary ./cmd/lpcanary
+/lpcanary
+/cmd/lpcanary/lpcanary

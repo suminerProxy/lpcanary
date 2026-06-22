@@ -1,0 +1,34 @@
+# CI workflow for github.com/suminerProxy/lpcanary
+#
+# DORMANCY NOTE: This workflow is written as if lpcanary/ is the repo root.
+# It activates once the module is split into its own repo
+# (github.com/suminerProxy/lpcanary).  While lpcanary/ remains a nested
+# directory inside a parent repo, this file is dormant — GitHub Actions only
+# reads .github/workflows/ at the actual repo root.
+
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: .
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - name: go vet
+        run: go vet ./...
+
+      - name: go test -race
+        run: go test ./... -race
